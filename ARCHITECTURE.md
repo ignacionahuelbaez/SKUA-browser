@@ -1,8 +1,8 @@
-# AXIS Browser - Arquitectura Técnica
+# SKUA Browser - Arquitectura Técnica
 
 ## Visión General
 
-AXIS Browser es un navegador web open source construido en **Rust** usando **Servo** como motor de renderizado y **egui** para la UI inicial. El objetivo es crear un navegador moderno, seguro y performante con arquitectura modular.
+SKUA Browser es un navegador web open source construido en **Rust** usando **Servo** como motor de renderizado y **egui** para la UI inicial. El objetivo es crear un navegador moderno, seguro y performante con arquitectura modular.
 
 ---
 
@@ -150,7 +150,7 @@ axis-ui: App state update → Re-render chrome
 - Comunicación via IPC de Servo WebView
 
 ### 5. **Configuración: figment + serde**
-- Fuentes: `settings.toml`, `settings.local.toml`, env vars (`AXIS_*`), CLI args
+- Fuentes: `settings.toml`, `settings.local.toml`, env vars (`SKUA_*`), CLI args
 - Hot-reload opcional en desarrollo
 
 ---

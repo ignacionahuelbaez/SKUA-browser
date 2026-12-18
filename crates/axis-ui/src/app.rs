@@ -45,7 +45,7 @@ type TabId = uuid::Uuid;
 impl AxisApp {
     /// Create a new application instance
     pub fn new() -> UiResult<Self> {
-        info!("Creating AXIS Browser application");
+        info!("Creating SKUA Browser application");
 
         // Initialize platform
         platform_initialize()?;
@@ -125,7 +125,7 @@ impl AxisApp {
 
     fn create_main_window(&self) -> UiResult<winit::window::WindowId> {
         let attrs = axis_platform::WindowAttributes {
-            title: "AXIS Browser".into(),
+            title: "SKUA Browser".into(),
             width: 1280,
             height: 720,
             min_width: Some(800),
@@ -250,7 +250,7 @@ impl AxisApp {
             ui.vertical_centered(|ui| {
                 ui.add_space(100.0);
                 ui.label(
-                    egui::RichText::new("AXIS Browser")
+                    egui::RichText::new("SKUA Browser")
                         .size(32.0)
                         .strong()
                 );

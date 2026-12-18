@@ -30,7 +30,7 @@ pub struct WindowAttributes {
 impl Default for WindowAttributes {
     fn default() -> Self {
         Self {
-            title: "AXIS Browser".into(),
+            title: "SKUA Browser".into(),
             width: 1280,
             height: 720,
             min_width: Some(400),

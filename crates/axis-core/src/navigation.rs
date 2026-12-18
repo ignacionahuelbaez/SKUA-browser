@@ -1,4 +1,4 @@
-//! Navigation controller for AXIS Browser
+//! Navigation controller for SKUA Browser
 //!
 //! Handles URL parsing, navigation actions, and coordinates between
 // UI and the underlying webview.

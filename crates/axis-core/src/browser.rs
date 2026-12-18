@@ -69,7 +69,7 @@ pub struct Browser {
 impl Browser {
     /// Create a new browser instance
     fn new(config_manager: ConfigManager, config: BrowserConfig) -> Self {
-        info!("Initializing AXIS Browser core");
+        info!("Initializing SKUA Browser core");
         Self {
             config_manager,
             config: RwLock::new(config),

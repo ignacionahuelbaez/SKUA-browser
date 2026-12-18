@@ -1,7 +1,7 @@
 //! axis-servo - Servo WebView integration
 //!
 //! This crate provides a safe, ergonomic Rust wrapper around servo-webview
-//! for embedding the Servo rendering engine in AXIS Browser.
+//! for embedding the Servo rendering engine in SKUA Browser.
 
 #[cfg(feature = "servo")]
 pub mod webview;

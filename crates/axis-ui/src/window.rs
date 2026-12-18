@@ -1,4 +1,4 @@
-//! Window management for AXIS Browser
+//! Window management for SKUA Browser
 //!
 //! Handles creation and management of native windows using winit.
 

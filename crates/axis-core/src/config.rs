@@ -1,4 +1,4 @@
-//! Configuration system for AXIS Browser
+//! Configuration system for SKUA Browser
 //!
 //! Uses figment for multi-source configuration (TOML files, environment variables, CLI args).
 //! Provides typed, validated configuration with hot-reload support.
@@ -424,7 +424,7 @@ impl ConfigManager {
         let figment = Figment::new()
             .merge(Toml::file(config_dir.join("settings.default.toml")).nested())
             .merge(Toml::file(&config_path).nested())
-            .merge(Env::prefixed("AXIS_").split("_").global());
+            .merge(Env::prefixed("SKUA_").split("_").global());
 
         let config: BrowserConfig = figment
             .clone()

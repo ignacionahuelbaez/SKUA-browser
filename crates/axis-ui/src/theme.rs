@@ -1,4 +1,4 @@
-//! Theme system for AXIS Browser UI
+//! Theme system for SKUA Browser UI
 //!
 //! Provides light/dark themes and customization for egui.
 

@@ -1,4 +1,4 @@
-//! AXIS Browser - Main entry point
+//! SKUA Browser - Main entry point
 //!
 //! This is the binary entry point for the AXIS Browser application.
 
@@ -19,7 +19,7 @@ async fn main() -> anyhow::Result<()> {
     // Set up panic hook for better error reporting
     setup_panic_hook();
 
-    info!("Starting AXIS Browser v{}", env!("CARGO_PKG_VERSION"));
+    info!("Starting SKUA Browser v{}", env!("CARGO_PKG_VERSION"));
 
     // Initialize platform
     platform_initialize()?;
@@ -38,7 +38,7 @@ async fn main() -> anyhow::Result<()> {
         return Err(e.into());
     }
 
-    info!("AXIS Browser shutdown complete");
+    info!("SKUA Browser shutdown complete");
     Ok(())
 }
 
@@ -46,7 +46,7 @@ async fn main() -> anyhow::Result<()> {
 fn init_logging() {
     // Use RUST_LOG env var or default to info
     let filter = EnvFilter::try_from_default_env()
-        .unwrap_or_else(|_| EnvFilter::new("info,axis_browser=debug,axis_core=debug,axis_ui=debug,axis_servo=debug,axis_platform=debug"));
+        .unwrap_or_else(|_| EnvFilter::new("info,skua_browser=debug,axis_core=debug,axis_ui=debug,axis_servo=debug,axis_platform=debug"));
 
     fmt()
         .with_env_filter(filter)
@@ -98,7 +98,7 @@ const BUILD_TIME: Option<&str> = option_env!("BUILD_TIME");
 
 /// Print version information
 fn print_version() {
-    println!("AXIS Browser {}", VERSION);
+    println!("SKUA Browser {}", VERSION);
     if let Some(hash) = GIT_HASH {
         println!("Git commit: {}", hash);
     }
@@ -112,7 +112,7 @@ fn print_version() {
 fn print_help() {
     print_version();
     println!();
-    println!("Usage: axis-browser [OPTIONS] [URL]");
+    println!("Usage: skuapp [OPTIONS] [URL]");
     println!();
     println!("Options:");
     println!("  -h, --help       Print this help message");
@@ -123,8 +123,8 @@ fn print_help() {
     println!("  --no-sandbox     Disable sandbox (for debugging)");
     println!();
     println!("Environment variables:");
-    println!("  AXIS_CONFIG_DIR  Override config directory");
-    println!("  AXIS_LOG_LEVEL   Override log level (trace, debug, info, warn, error)");
+    println!("  SKUA_CONFIG_DIR  Override config directory");
+    println!("  SKUA_LOG_LEVEL   Override log level (trace, debug, info, warn, error)");
     println!("  RUST_LOG         Standard Rust log level");
 }
 
@@ -196,7 +196,7 @@ fn main_with_args() -> anyhow::Result<()> {
     }
 
     // Set up logging based on CLI
-    if let Ok(level) = std::env::var("AXIS_LOG_LEVEL") {
+    if let Ok(level) = std::env::var("SKUA_LOG_LEVEL") {
         std::env::set_var("RUST_LOG", level);
     }
 
@@ -214,7 +214,7 @@ mod tests {
 
     #[test]
     fn test_cli_args_parse() {
-        let args = vec!["axis-browser".to_string(), "--help".to_string()];
+        let args = vec!["skuapp".to_string(), "--help".to_string()];
         // Can't easily test without modifying env::args
     }
 

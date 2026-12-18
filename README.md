@@ -1,4 +1,4 @@
-# AXIS Browser
+# SKUA Browser
 
 > A modern, open-source web browser built with Rust, Servo, and egui.
 
@@ -8,7 +8,7 @@
 
 ## Overview
 
-AXIS Browser is a privacy-focused, standards-compliant web browser built from the ground up using:
+SKUA Browser is a privacy-focused, standards-compliant web browser built from the ground up using:
 
 - **Rust** - Memory safety, concurrency, performance
 - **Servo WebView** - Parallel, secure rendering engine
@@ -20,7 +20,7 @@ AXIS Browser is a privacy-focused, standards-compliant web browser built from th
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                      axis-app (binary)                      │
+│                      skuapp (binary)                      │
 ├─────────────────────────────────────────────────────────────┤
 │                        axis-ui                              │
 │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐   │
@@ -109,8 +109,8 @@ AXIS Browser is a privacy-focused, standards-compliant web browser built from th
 
 ```bash
 # Clone repository
-git clone https://github.com/axis-browser/axis-browser
-cd axis-browser
+git clone https://github.com/skua-browser/skua-browser
+cd skua-browser
 
 # Build (debug)
 cargo build
@@ -119,7 +119,7 @@ cargo build
 cargo build --release
 
 # Run
-cargo run --bin axis-browser
+cargo run --bin skuapp
 ```
 
 ### Development
@@ -165,7 +165,7 @@ axis-browser/
 Configuration is loaded from multiple sources (priority order):
 
 1. CLI arguments
-2. Environment variables (`AXIS_*`)
+2. Environment variables (`SKUA_*`)
 3. `settings.local.toml` (user overrides)
 4. `settings.toml` (user config)
 5. `settings.default.toml` (defaults)

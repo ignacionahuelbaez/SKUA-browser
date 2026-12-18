@@ -1,4 +1,4 @@
-//! Tab management for AXIS Browser
+//! Tab management for SKUA Browser
 //!
 //! Handles tab state, history, navigation, and per-tab settings.
 

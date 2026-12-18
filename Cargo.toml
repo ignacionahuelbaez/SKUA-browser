@@ -1,4 +1,4 @@
-# AXIS Browser - Cargo Workspace Root
+# SKUA Browser - Cargo Workspace Root
 #
 # Workspace configuration for modular browser architecture.
 # Each crate is independently testable and publishable.

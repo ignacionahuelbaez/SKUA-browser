@@ -1,7 +1,7 @@
-# AXIS Browser - Default Configuration
+# SKUA Browser - Default Configuration
 #
 # This file contains all default settings. Users should override these
-# in settings.toml or settings.local.toml, or via environment variables (AXIS_*).
+# in settings.toml or settings.local.toml, or via environment variables (SKUA_*).
 
 [general]
 # Homepage URL

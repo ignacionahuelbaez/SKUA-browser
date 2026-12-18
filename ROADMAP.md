@@ -1,4 +1,4 @@
-# AXIS Browser - Roadmap Técnico
+# SKUA Browser - Roadmap Técnico
 
 ## Principios Guía
 
@@ -59,7 +59,7 @@
 ### Criterios de Aceptación Phase 1
 ```bash
 # Ejecutar
-cargo run --bin axis-browser
+cargo run --bin skuapp
 
 # Debe:
 # 1. Abrir ventana 1280x720
