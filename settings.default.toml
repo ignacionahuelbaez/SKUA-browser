@@ -1,0 +1,118 @@
+# AXIS Browser - Default Configuration
+#
+# This file contains all default settings. Users should override these
+# in settings.toml or settings.local.toml, or via environment variables (AXIS_*).
+
+[general]
+# Homepage URL
+homepage = "https://duckduckgo.com"
+
+# Restore previous session on startup
+restore_session = true
+
+# Default zoom level (1.0 = 100%)
+default_zoom = 1.0
+
+# Enable JavaScript globally
+enable_javascript = true
+
+# Custom user agent string (empty = default)
+user_agent = ""
+
+# Language preference (BCP 47)
+language = "en-US"
+
+# Startup behavior: "homepage", "restore_session", "new_tab", "custom_urls"
+startup = "homepage"
+
+[privacy]
+# Block third-party cookies
+block_third_party_cookies = true
+
+# Block known trackers (EasyList)
+block_trackers = true
+
+# Enable fingerprinting protection
+fingerprinting_protection = true
+
+# HTTPS-only mode
+https_only = false
+
+# Send Do Not Track header
+do_not_track = true
+
+# Clear data on exit
+[privacy.clear_on_exit]
+history = false
+cookies = false
+cache = false
+downloads = false
+form_data = false
+
+# Search engine configuration
+[privacy.search_engine]
+default = "duckduckgo"
+engines = [
+    { name = "DuckDuckGo", keyword = "ddg", url_template = "https://duckduckgo.com/?q={query}", suggest_url = "https://duckduckgo.com/ac/?q={query}" },
+    { name = "Google", keyword = "g", url_template = "https://www.google.com/search?q={query}", suggest_url = "https://suggestqueries.google.com/complete/search?client=chrome&q={query}" },
+    { name = "Brave", keyword = "brave", url_template = "https://search.brave.com/search?q={query}", suggest_url = "" },
+    { name = "Bing", keyword = "bing", url_template = "https://www.bing.com/search?q={query}", suggest_url = "https://api.bing.com/osjson.aspx?query={query}" },
+    { name = "Startpage", keyword = "sp", url_template = "https://www.startpage.com/sp/search?q={query}", suggest_url = "" },
+]
+
+[appearance]
+# Theme mode: "light", "dark", "system", "custom"
+theme = "system"
+
+# Custom theme name (if theme = "custom")
+custom_theme = ""
+
+# Show bookmarks bar
+show_bookmarks_bar = false
+
+# Compact mode (denser UI)
+compact_mode = false
+
+# Font size for UI (points)
+ui_font_size = 13.0
+
+# Font family for UI
+ui_font_family = "system-ui"
+
+# Default page zoom
+default_page_zoom = 1.0
+
+[network]
+# Proxy settings
+# type = "none" | "system" | "manual" | "pac"
+[network.proxy]
+type = "system"
+http = ""
+https = ""
+socks = ""
+no_proxy = ["localhost", "127.0.0.1", "::1"]
+
+# DNS over HTTPS
+[network.doh]
+enabled = false
+provider = "cloudflare"  # "cloudflare", "google", "nextdns", "custom"
+custom_url = ""
+
+# Connection timeout (seconds)
+timeout_seconds = 30
+
+# Max concurrent connections per host
+max_connections_per_host = 6
+
+[developer]
+# Enable DevTools (F12)
+enable_devtools = true
+
+# Remote debugging port (0 = disabled)
+remote_debugging_port = 0
+
+# Console log level: "error", "warn", "info", "debug", "trace"
+console_log_level = "warn"
+
+# Enable experimental features
+experimental_features = false

@@ -1,0 +1,47 @@
+# axis-servo - Servo WebView integration
+#
+# Provides safe Rust wrapper around servo-webview for embedding
+# the Servo rendering engine in AXIS Browser.
+
+[package]
+name = "axis-servo"
+version = "0.1.0"
+edition = "2021"
+description = "Servo WebView integration for AXIS Browser"
+license = "MPL-2.0"
+repository = "https://github.com/axis-browser/axis-browser"
+authors = ["AXIS Browser Contributors"]
+categories = ["web-browser", "embed"]
+keywords = ["servo", "webview", "rendering", "browser-engine"]
+readme = "../../../README.md"
+
+[dependencies]
+# Workspace dependencies
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }
+url = { workspace = true }
+uuid = { workspace = true }
+parking_lot = { workspace = true }
+async-trait = { workspace = true }
+raw-window-handle = { workspace = true }
+
+# Internal
+axis-core = { path = "../axis-core" }
+axis-platform = { path = "../axis-platform" }
+
+# Servo WebView (from git) - optional for initial compilation
+# Disabled by default due to network issues; enable with `cargo build --features servo`
+# servo-webview = { git = "https://github.com/servo/servo", package = "servo-webview", rev = "main", optional = true }
+
+[features]
+default = []
+# servo = ["servo-webview"]  # Enable when servo-webview is available
+
+[dev-dependencies]
+tempfile = { workspace = true }
+pretty_assertions = { workspace = true }
+
+[lints]
+workspace = true

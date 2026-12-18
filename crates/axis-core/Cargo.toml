@@ -1,0 +1,52 @@
+# axis-core - Core browser logic
+#
+# Contains: Browser instance, Tab management, Navigation controller,
+# Configuration system, Session persistence.
+
+[package]
+name = "axis-core"
+version = "0.1.0"
+edition = "2021"
+description = "Core browser logic for AXIS Browser"
+license = "MPL-2.0"
+repository = "https://github.com/axis-browser/axis-browser"
+authors = ["AXIS Browser Contributors"]
+categories = ["web-browser", "application"]
+keywords = ["browser", "servo", "web"]
+readme = "../../../README.md"
+
+[dependencies]
+# Workspace dependencies
+tokio = { workspace = true, features = ["full", "tracing"] }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+figment = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_with = { workspace = true }
+url = { workspace = true }
+uuid = { workspace = true }
+once_cell = { workspace = true }
+parking_lot = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+dirs = { workspace = true }
+
+# Platform abstraction (internal)
+axis-platform = { path = "../axis-platform" }
+
+chrono = { version = "0.4", features = ["serde"] }
+toml = { workspace = true }
+
+# Dev dependencies
+[dev-dependencies]
+tempfile = { workspace = true }
+pretty_assertions = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+
+[features]
+default = []
+# Enable persistent session storage (requires sled/redb)
+persist = ["axis-platform/persist"]

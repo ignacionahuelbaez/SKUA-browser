@@ -1,0 +1,141 @@
+# AXIS Browser - Cargo Workspace Root
+#
+# Workspace configuration for modular browser architecture.
+# Each crate is independently testable and publishable.
+
+[workspace]
+resolver = "2"
+members = [
+    "crates/axis-core",
+    "crates/axis-servo",
+    "crates/axis-ui",
+    "crates/axis-platform",
+    "crates/axis-app",
+]
+
+# Exclude target directories from workspace
+exclude = [
+    "target/**",
+]
+
+# Shared dependencies across all crates
+[workspace.dependencies]
+# Core Rust ecosystem
+tokio = { version = "1.40", features = ["full", "tracing", "rt-multi-thread", "macros"] }
+thiserror = "1.0"
+anyhow = "1.0"
+tracing = { version = "0.1", features = ["std"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "registry"] }
+figment = { version = "0.10", features = ["toml", "env"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_with = "3.8"
+url = { version = "2.5", features = ["serde"] }
+uuid = { version = "1.8", features = ["v4", "serde", "fast-rng"] }
+once_cell = "1.19"
+parking_lot = "0.12"
+chrono = { version = "0.4", features = ["serde"] }
+toml = "0.8"
+
+# Platform / Windowing
+winit = { version = "0.30", features = ["serde"] }
+raw-window-handle = "0.6"
+
+# UI (egui) - using 0.30 for compatibility with winit 0.30
+egui = { version = "0.30", features = ["persistence", "accesskit", "default_fonts"] }
+egui-winit = "0.31"
+egui_extras = "0.31"
+epaint = "0.31"
+
+# Image loading
+image = { version = "0.25", features = ["png", "jpeg", "gif", "webp", "bmp", "tiff"] }
+image-hasher = "0.5"
+
+# Async utilities
+futures = "0.3"
+async-trait = "0.1"
+
+# Configuration directories
+dirs = "5.0"
+
+# Testing
+tempfile = "3.8"
+pretty_assertions = "1.4"
+
+# Servo WebView - from git (not on crates.io yet)
+# NOTE: Update rev regularly to track servo/servo main branch
+# Defined directly in axis-servo crate (not as workspace dep since it's optional)
+
+# Platform-specific (optional features)
+#[cfg(target_os = "linux")]
+[workspace.dependencies.gtk4]
+version = "0.9"
+features = ["v4_10"]
+
+#[cfg(target_os = "macos")]
+[workspace.dependencies.cocoa]
+version = "0.26"
+
+#[cfg(target_os = "windows")]
+[workspace.dependencies.windows]
+version = "0.59"
+features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+]
+
+# Linting and formatting (dev-dependencies)
+[workspace.lints.rust]
+unused_crate_dependencies = "warn"
+unused_imports = "warn"
+unused_variables = "warn"
+dead_code = "warn"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+missing_copy_implementations = "warn"
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+unused_import_braces = "warn"
+unused_qualifications = "warn"
+variant_size_differences = "warn"
+
+[workspace.lints.clippy]
+all = "warn"
+pedantic = "warn"
+nursery = "warn"
+cargo = "warn"
+restriction = "allow"
+
+# Allowances for common patterns
+module_name_repetitions = "allow"
+too_many_lines = "allow"
+large_enum_variant = "allow"
+enum_glob_use = "allow"
+wildcard_imports = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+[profile.dev]
+opt-level = 1
+debug = true
+split-debuginfo = "unpacked"  # Faster linking on Linux
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[profile.test]
+opt-level = 2
+debug = true
+
+[profile.bench]
+opt-level = 3
+debug = false
+lto = "thin"

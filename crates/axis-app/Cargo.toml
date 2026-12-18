@@ -1,0 +1,35 @@
+# axis-app - Main binary entry point
+
+[package]
+name = "axis-app"
+version = "0.1.0"
+edition = "2021"
+description = "AXIS Browser - Main entry point"
+license = "MPL-2.0"
+repository = "https://github.com/axis-browser/axis-browser"
+authors = ["AXIS Browser Contributors"]
+categories = ["web-browser"]
+keywords = ["browser", "servo", "egui"]
+readme = "../../../README.md"
+
+[[bin]]
+name = "axis-browser"
+path = "src/main.rs"
+
+[dependencies]
+# Workspace dependencies
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+
+# Internal
+axis-ui = { path = "../axis-ui" }
+axis-core = { path = "../axis-core" }
+axis-servo = { path = "../axis-servo" }
+axis-platform = { path = "../axis-platform" }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+pretty_assertions = { workspace = true }

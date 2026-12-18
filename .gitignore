@@ -1,0 +1,80 @@
+# Build artifacts
+/target/
+**/*.rs.bk
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config (user-specific)
+settings.toml
+settings.local.toml
+
+# Logs
+*.log
+
+# Cargo
+Cargo.lock
+
+# Coverage
+coverage/
+*.profraw
+*.profdata
+
+# Fuzzing
+fuzz/artifacts/
+
+# Profiling
+*.perf
+*.data
+
+# Distribution
+dist/
+*.app
+*.dmg
+*.msi
+*.exe
+*.deb
+*.rpm
+*.apk
+AppImage/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Editor backup
+*.bak
+*.orig
+
+# VS Code settings (if committed, use .vscode/settings.json instead)
+.vscode/settings.json
+
+# Rust analyzer
+rust-analyzer.toml
+
+# Clippy
+clippy.toml
+
+# Miri
+miri-*
+
+# Cargo deny
+deny.toml
+
+# Audit
+audit.toml
+
+# Profiling
+flamegraph.svg
+
+# Benchmarks
+benches/target/

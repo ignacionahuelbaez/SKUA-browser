@@ -1,0 +1,55 @@
+# axis-platform - Platform abstraction layer
+#
+# Provides unified interfaces for window management, clipboard,
+# file dialogs, and other OS-specific functionality.
+
+[package]
+name = "axis-platform"
+version = "0.1.0"
+edition = "2021"
+description = "Platform abstraction for AXIS Browser"
+license = "MPL-2.0"
+repository = "https://github.com/axis-browser/axis-browser"
+authors = ["AXIS Browser Contributors"]
+categories = ["os", "gui"]
+keywords = ["platform", "window", "clipboard", "filedialog"]
+readme = "../../../README.md"
+
+[dependencies]
+# Workspace dependencies
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+raw-window-handle = { workspace = true }
+winit = { workspace = true }
+parking_lot = { workspace = true }
+once_cell = { workspace = true }
+
+# Platform-specific
+#[cfg(target_os = "linux")]
+gtk4 = { workspace = true, optional = true }
+
+#[cfg(target_os = "macos")]
+cocoa = { workspace = true, optional = true }
+
+#[cfg(target_os = "windows")]
+windows = { workspace = true, optional = true }
+
+[features]
+default = ["winit"]
+winit = []
+persist = []  # For future session persistence backends
+
+# Platform-specific features (enabled automatically)
+#[cfg(target_os = "linux")]
+linux = ["gtk4"]
+
+#[cfg(target_os = "macos")]
+macos = ["cocoa"]
+
+#[cfg(target_os = "windows")]
+windows_os = ["windows"]
+
+[dev-dependencies]
+tempfile = { workspace = true }
+pretty_assertions = { workspace = true }
