@@ -443,7 +443,7 @@ impl ConfigManager {
     /// Get the configuration directory
     fn config_dir() -> Result<PathBuf, ConfigError> {
         dirs::config_dir()
-            .map(|d| d.join("axis-browser"))
+            .map(|d| d.join("skua-browser"))
             .ok_or(ConfigError::ConfigDirNotFound)
     }
 

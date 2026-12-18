@@ -1,16 +1,16 @@
-# axis-core - Core browser logic
+# skua-core - Core browser logic
 #
 # Contains: Browser instance, Tab management, Navigation controller,
 # Configuration system, Session persistence.
 
 [package]
-name = "axis-core"
+name = "skua-core"
 version = "0.1.0"
 edition = "2021"
-description = "Core browser logic for AXIS Browser"
+description = "Core browser logic for SKUA Browser"
 license = "MPL-2.0"
-repository = "https://github.com/axis-browser/axis-browser"
-authors = ["AXIS Browser Contributors"]
+repository = "https://github.com/ignacionahuelbaez/skua-browser"
+authors = ["SKUA Browser Contributors"]
 categories = ["web-browser", "application"]
 keywords = ["browser", "servo", "web"]
 readme = "../../../README.md"
@@ -35,7 +35,7 @@ async-trait = { workspace = true }
 dirs = { workspace = true }
 
 # Platform abstraction (internal)
-axis-platform = { path = "../axis-platform" }
+skua-platform = { path = "../skua-platform" }
 
 chrono = { version = "0.4", features = ["serde"] }
 toml = { workspace = true }
@@ -49,4 +49,4 @@ tokio = { workspace = true, features = ["test-util"] }
 [features]
 default = []
 # Enable persistent session storage (requires sled/redb)
-persist = ["axis-platform/persist"]
+persist = ["skua-platform/persist"]

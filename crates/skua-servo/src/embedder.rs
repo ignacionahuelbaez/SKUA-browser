@@ -33,7 +33,7 @@ mod servo_impl {
     }
 
     /// Axis embedder - implements Servo's Embedder trait
-    pub struct AxisEmbedder {
+    pub struct SkuaEmbedder {
         config: EmbedderConfig,
         // State for handling embedder callbacks
         title: RwLock<String>,
@@ -560,7 +560,7 @@ pub mod stub {
 
     /// Axis embedder (stub)
     #[derive(Debug, Clone)]
-    pub struct AxisEmbedder {
+    pub struct SkuaEmbedder {
         pub config: EmbedderConfig,
     }
 

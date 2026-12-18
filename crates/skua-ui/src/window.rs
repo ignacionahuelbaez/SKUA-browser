@@ -12,7 +12,7 @@ use raw_window_handle::HasWindowHandle;
 use tracing::{debug, info, warn};
 
 use crate::{UiError, UiResult};
-use axis_platform::{Window, WindowAttributes, WindowBuilder, create_winit_window};
+use skua_platform::{Window, WindowAttributes, WindowBuilder, create_winit_window};
 
 /// Manages multiple browser windows
 pub struct WindowManager {

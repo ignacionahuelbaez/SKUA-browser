@@ -8,9 +8,9 @@ use winit::event_loop::{EventLoop, ControlFlow};
 use tracing::{info, debug, error};
 
 use crate::{UiError, UiResult, Chrome, Theme, WindowManager};
-use axis_core::{Browser, BrowserBuilder};
-use axis_servo::{initialize_servo, WebViewFactory, ServoWebView, WebViewConfig};
-use axis_platform::initialize as platform_initialize;
+use skua_core::{Browser, BrowserBuilder};
+use skua_servo::{initialize_servo, WebViewFactory, ServoWebView, WebViewConfig};
+use skua_platform::initialize as platform_initialize;
 
 /// Main application state
 pub struct AxisApp {

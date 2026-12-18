@@ -6,11 +6,11 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/axis-core",
-    "crates/axis-servo",
-    "crates/axis-ui",
-    "crates/axis-platform",
-    "crates/axis-app",
+    "crates/skua-core",
+    "crates/skua-servo",
+    "crates/skua-ui",
+    "crates/skua-platform",
+    "crates/skua-app",
 ]
 
 # Exclude target directories from workspace

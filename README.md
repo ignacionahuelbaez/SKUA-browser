@@ -144,7 +144,7 @@ cargo doc --workspace --no-deps --open
 ## Project Structure
 
 ```
-axis-browser/
+skua-browser/
 ├── Cargo.toml                 # Workspace root
 ├── ARCHITECTURE.md            # Architecture documentation
 ├── ROADMAP.md                 # Development roadmap

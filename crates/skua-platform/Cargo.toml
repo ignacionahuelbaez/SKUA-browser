@@ -1,16 +1,16 @@
-# axis-platform - Platform abstraction layer
+# skua-platform - Platform abstraction layer
 #
 # Provides unified interfaces for window management, clipboard,
 # file dialogs, and other OS-specific functionality.
 
 [package]
-name = "axis-platform"
+name = "skua-platform"
 version = "0.1.0"
 edition = "2021"
-description = "Platform abstraction for AXIS Browser"
+description = "Platform abstraction for SKUA Browser"
 license = "MPL-2.0"
-repository = "https://github.com/axis-browser/axis-browser"
-authors = ["AXIS Browser Contributors"]
+repository = "https://github.com/ignacionahuelbaez/skua-browser"
+authors = ["SKUA Browser Contributors"]
 categories = ["os", "gui"]
 keywords = ["platform", "window", "clipboard", "filedialog"]
 readme = "../../../README.md"

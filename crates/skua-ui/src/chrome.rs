@@ -10,7 +10,7 @@ use uuid::Uuid;
 use tracing::{debug, trace};
 
 use crate::{UiError, UiResult};
-use axis_core::{Browser, Tab, TabId, TabState, NavigationAction};
+use skua_core::{Browser, Tab, TabId, TabState, NavigationAction};
 
 /// Main chrome component - contains tabs, address bar, toolbar
 pub struct Chrome {
@@ -524,7 +524,7 @@ pub fn handle_shortcuts(ctx: &Context, browser: &Arc<Browser>) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use axis_core::Browser;
+    use skua_core::Browser;
 
     #[test]
     fn test_chrome_creation() {

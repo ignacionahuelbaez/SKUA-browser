@@ -1,16 +1,16 @@
-# axis-servo - Servo WebView integration
+# skua-servo - Servo WebView integration
 #
 # Provides safe Rust wrapper around servo-webview for embedding
-# the Servo rendering engine in AXIS Browser.
+# the Servo rendering engine in SKUA Browser.
 
 [package]
-name = "axis-servo"
+name = "skua-servo"
 version = "0.1.0"
 edition = "2021"
-description = "Servo WebView integration for AXIS Browser"
+description = "Servo WebView integration for SKUA Browser"
 license = "MPL-2.0"
-repository = "https://github.com/axis-browser/axis-browser"
-authors = ["AXIS Browser Contributors"]
+repository = "https://github.com/ignacionahuelbaez/skua-browser"
+authors = ["SKUA Browser Contributors"]
 categories = ["web-browser", "embed"]
 keywords = ["servo", "webview", "rendering", "browser-engine"]
 readme = "../../../README.md"
@@ -28,8 +28,8 @@ async-trait = { workspace = true }
 raw-window-handle = { workspace = true }
 
 # Internal
-axis-core = { path = "../axis-core" }
-axis-platform = { path = "../axis-platform" }
+skua-core = { path = "../skua-core" }
+skua-platform = { path = "../skua-platform" }
 
 # Servo WebView (from git) - optional for initial compilation
 # Disabled by default due to network issues; enable with `cargo build --features servo`

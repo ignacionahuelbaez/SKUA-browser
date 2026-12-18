@@ -1,4 +1,4 @@
-# axis-ui - User interface (egui + winit)
+# skua-ui - User interface (egui + winit)
 #
 # Provides the browser chrome (address bar, tabs, toolbar) and
 # main event loop using egui for immediate-mode GUI and winit for windowing.
@@ -7,10 +7,10 @@
 name = "axis-ui"
 version = "0.1.0"
 edition = "2021"
-description = "User interface for AXIS Browser"
+description = "User interface for SKUA Browser"
 license = "MPL-2.0"
-repository = "https://github.com/axis-browser/axis-browser"
-authors = ["AXIS Browser Contributors"]
+repository = "https://github.com/ignacionahuelbaez/skua-browser"
+authors = ["SKUA Browser Contributors"]
 categories = ["gui", "web-browser"]
 keywords = ["egui", "winit", "browser-ui", "chrome"]
 readme = "../../../README.md"
@@ -37,9 +37,9 @@ epaint = { workspace = true }
 image = { workspace = true }
 
 # Internal
-axis-core = { path = "../axis-core" }
-axis-servo = { path = "../axis-servo" }
-axis-platform = { path = "../axis-platform" }
+skua-core = { path = "../skua-core" }
+skua-servo = { path = "../skua-servo" }
+skua-platform = { path = "../skua-platform" }
 
 [dev-dependencies]
 tempfile = { workspace = true }

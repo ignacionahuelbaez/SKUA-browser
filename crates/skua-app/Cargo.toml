@@ -1,19 +1,19 @@
-# axis-app - Main binary entry point
+# skua-app - Main binary entry point
 
 [package]
-name = "axis-app"
+name = "skua-app"
 version = "0.1.0"
 edition = "2021"
-description = "AXIS Browser - Main entry point"
+description = "SKUA Browser - Main entry point"
 license = "MPL-2.0"
-repository = "https://github.com/axis-browser/axis-browser"
-authors = ["AXIS Browser Contributors"]
+repository = "https://github.com/ignacionahuelbaez/skua-browser"
+authors = ["SKUA Browser Contributors"]
 categories = ["web-browser"]
 keywords = ["browser", "servo", "egui"]
 readme = "../../../README.md"
 
 [[bin]]
-name = "axis-browser"
+name = "skuapp"
 path = "src/main.rs"
 
 [dependencies]
@@ -25,10 +25,10 @@ anyhow = { workspace = true }
 thiserror = { workspace = true }
 
 # Internal
-axis-ui = { path = "../axis-ui" }
-axis-core = { path = "../axis-core" }
-axis-servo = { path = "../axis-servo" }
-axis-platform = { path = "../axis-platform" }
+skua-ui = { path = "../skua-ui" }
+skua-core = { path = "../skua-core" }
+skua-servo = { path = "../skua-servo" }
+skua-platform = { path = "../skua-platform" }
 
 [dev-dependencies]
 tempfile = { workspace = true }

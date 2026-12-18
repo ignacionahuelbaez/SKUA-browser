@@ -13,7 +13,7 @@ pub mod error;
 #[cfg(feature = "servo")]
 pub use webview::{ServoWebView, WebViewConfig, WebViewHandle};
 #[cfg(feature = "servo")]
-pub use embedder::{AxisEmbedder, EmbedderConfig};
+pub use embedder::{SkuaEmbedder, EmbedderConfig};
 pub use error::{ServoError, ServoResult};
 pub use ipc::{IpcMessage, IpcChannel};
 

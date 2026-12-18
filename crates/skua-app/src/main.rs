@@ -6,10 +6,10 @@ use std::panic;
 use tracing::{info, error, Level};
 use tracing_subscriber::{fmt, EnvFilter};
 
-use axis_ui::AxisApp;
-use axis_core::BrowserBuilder;
-use axis_servo::initialize_servo;
-use axis_platform::initialize as platform_initialize;
+use skua_ui::AxisApp;
+use skua_core::BrowserBuilder;
+use skua_servo::initialize_servo;
+use skua_platform::initialize as platform_initialize;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {

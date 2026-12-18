@@ -22,7 +22,7 @@ SKUA Browser es un navegador web open source construido en **Rust** usando **Ser
 ## Arquitectura de Alto Nivel (Cargo Workspace)
 
 ```
-axis-browser/
+skua-browser/
 ├── Cargo.toml                 # Workspace root
 ├── ARCHITECTURE.md            # Este documento
 ├── ROADMAP.md                 # Roadmap por fases
